@@ -10,6 +10,7 @@ import dev.emi.emi.api.widget.WidgetHolder;
 import io.github.suel_ki.uei.client.render.EnchantmentUIRenderer;
 import io.github.suel_ki.uei.client.scroll.EnchantmentScrollContent;
 import io.github.suel_ki.uei.compat.emi.widget.EmiEnchantmentScrollWidget;
+import io.github.suel_ki.uei.compat.emi.widget.EmiScrollingTextWidget;
 import io.github.suel_ki.uei.compat.emi.widget.ScrollSlotWidget;
 import io.github.suel_ki.uei.config.Config;
 import io.github.suel_ki.uei.ench.EnchantmentRecipeData;
@@ -132,8 +133,9 @@ public class EmiEnchantmentRecipe implements EmiRecipe {
 
         widgets.addText(recipe.localizedName(),
                 EnchantmentUIRenderer.NAME_X, EnchantmentUIRenderer.NAME_Y, -1, true);
-        widgets.addText(recipe.modName().copy(),
-                EnchantmentUIRenderer.MOD_NAME_X, EnchantmentUIRenderer.MOD_NAME_Y, -1, false);
+        widgets.add(new EmiScrollingTextWidget(recipe.modName().copy(),
+                EnchantmentUIRenderer.MOD_NAME_X, EnchantmentUIRenderer.MOD_NAME_Y,
+                EnchantmentUIRenderer.PANEL_WIDTH - EnchantmentUIRenderer.PADDING));
 
         //? if >=26 {
         widgets.addSlot(EmiStack.of(recipe.enchantedBook()),

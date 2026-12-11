@@ -160,8 +160,9 @@ public class EnchantmentClientRecipe implements ReliableClientRecipe {
         EnchantmentScrollContent.renderScrollingString(g, font, recipe.localizedName(),
                 EnchantmentUIRenderer.NAME_X + inset, EnchantmentUIRenderer.NAME_Y + inset, headerMaxX,
                 EnchantmentUIRenderer.NAME_Y + inset + font.lineHeight, -1, true);
-        g.text(font, recipe.modName(),
-                EnchantmentUIRenderer.MOD_NAME_X + inset, EnchantmentUIRenderer.MOD_NAME_Y + inset, -1, false);
+        EnchantmentScrollContent.renderScrollingString(g, font, recipe.modName(),
+                EnchantmentUIRenderer.MOD_NAME_X + inset, EnchantmentUIRenderer.MOD_NAME_Y + inset,
+                headerMaxX, EnchantmentUIRenderer.MOD_NAME_Y + inset + font.lineHeight, -1, false);
 
         widget.setPanelOrigin(context.recipePosition().left(), context.recipePosition().top());
     }

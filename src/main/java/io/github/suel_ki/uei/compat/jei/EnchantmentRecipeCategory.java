@@ -134,8 +134,10 @@ public class EnchantmentRecipeCategory implements IRecipeCategory<EnchantmentRec
                 EnchantmentUIRenderer.UPPER_HEIGHT + 1, 0xFF555555);
         g.text(font, recipe.localizedName(),
                 EnchantmentUIRenderer.NAME_X, EnchantmentUIRenderer.NAME_Y, -1);
-        g.text(font, recipe.modName(),
-                EnchantmentUIRenderer.MOD_NAME_X, EnchantmentUIRenderer.MOD_NAME_Y, -1, false);
+        int modNameMaxX = EnchantmentUIRenderer.PANEL_WIDTH - EnchantmentUIRenderer.PADDING;
+        EnchantmentScrollContent.renderScrollingString(g, font, recipe.modName(),
+                EnchantmentUIRenderer.MOD_NAME_X, EnchantmentUIRenderer.MOD_NAME_Y,
+                modNameMaxX, EnchantmentUIRenderer.MOD_NAME_Y + font.lineHeight, -1, false);
     }
 
     @Override
