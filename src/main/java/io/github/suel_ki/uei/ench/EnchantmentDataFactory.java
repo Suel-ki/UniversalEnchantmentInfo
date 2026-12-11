@@ -130,8 +130,10 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class EnchantmentDataFactory {
 
@@ -199,15 +201,30 @@ public class EnchantmentDataFactory {
 
             List<Holder<Item>> applicableList = enchantment.getSupportedItems().stream().sorted(applicableItemComparator()).toList();
 
-            List<List<ItemStack>> exclusiveBooks = new ArrayList<>();
+            Set<Holder<Enchantment>> exclusiveHolders = new LinkedHashSet<>();
             for (Holder<Enchantment> otherEnchantment : enchantment.exclusiveSet()) {
-                if (!otherEnchantment.isBound()) continue;
+                if (otherEnchantment.isBound()) {
+                    exclusiveHolders.add(otherEnchantment);
+                }
+            }
 
-                if (!otherEnchantment.is(targetEnchantment.key())) {
-                    List<ItemStack> books = allLevelBooksCache.get(otherEnchantment.value());
-                    if (books != null) {
-                        exclusiveBooks.add(books);
-                    }
+            for (Holder.Reference<Enchantment> otherEnchantment : allEnchantments) {
+                if (otherEnchantment == targetEnchantment || !otherEnchantment.isBound()) continue;
+
+                boolean exclusive = otherEnchantment.value().exclusiveSet().stream()
+                        .anyMatch(holder -> holder.is(targetEnchantment.key()));
+                if (exclusive) {
+                    exclusiveHolders.add(otherEnchantment);
+                }
+            }
+
+            List<List<ItemStack>> exclusiveBooks = new ArrayList<>();
+            for (Holder<Enchantment> otherEnchantment : exclusiveHolders) {
+                if (otherEnchantment.is(targetEnchantment.key())) continue;
+
+                List<ItemStack> books = allLevelBooksCache.get(otherEnchantment.value());
+                if (books != null) {
+                    exclusiveBooks.add(books);
                 }
             }
 
