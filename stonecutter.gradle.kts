@@ -1,3 +1,5 @@
+import dev.kikugie.stonecutter.controller.flag.StonecutterFlag
+
 plugins {
 	id("me.modmuss50.mod-publish-plugin")
 	id("dev.kikugie.loom-back-compat") apply false
@@ -6,6 +8,10 @@ plugins {
 	alias(libs.plugins.kotlin.jvm).apply(false)
 	id("dev.kikugie.fletching-table") apply false
 	id("mod-root")
+}
+
+stonecutter flags {
+	this[StonecutterFlag.LINE_SEPARATOR] = "\n"
 }
 
 stonecutter active file(".sc_active_version")
