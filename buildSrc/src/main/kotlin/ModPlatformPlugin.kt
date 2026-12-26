@@ -78,6 +78,7 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 
 	private fun Project.configureProject(ctx: Context) {
 		version = ctx.fullVersion
+		ctx.stonecutter.configureReplacements(ctx)
 
 		listOf("java", "idea").forEach { apply(plugin = it) }
 		ctx.extension.requiredJava.set(ctx.javaVersion)

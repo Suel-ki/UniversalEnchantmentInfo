@@ -14,17 +14,6 @@ stonecutter {
 	constants["emi"] = hasProp("deps.emi")
 	constants["rrv"] = hasProp("deps.rrv")
 	constants["apothic"] = hasProp("deps.apothic") || hasProp("deps.apotheosis")
-	replacements.regex(current.parsed >= "1.21.11") {
-		replace("\\bResourceLocation\\b", "Identifier", "\\bIdentifier\\b", "ResourceLocation")
-		replace("\\blocation\\(\\)", "identifier()", "\\bidentifier\\(\\)", "location()")
-	}
-	replacements.regex(current.parsed >= "26") {
-		replace("\\bGuiGraphics\\b", "GuiGraphicsExtractor", "\\bGuiGraphicsExtractor\\b", "GuiGraphics")
-		replace("\\bdrawString\\(", "text(", "\\btext\\(", "drawString(")
-		replace("\\bdrawCenteredString\\(", "centeredText(", "\\bcenteredText\\(", "drawCenteredString(")
-		replace("\\brenderContent\\(", "extractContent(", "\\bextractContent\\(", "renderContent(")
-		replace("\\.setScreen\\(", ".setScreenAndShow(", "\\.setScreenAndShow\\(", ".setScreen(")
-	}
 }
 
 platform {
