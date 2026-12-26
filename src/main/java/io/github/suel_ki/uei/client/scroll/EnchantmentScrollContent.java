@@ -208,6 +208,16 @@ public final class EnchantmentScrollContent {
         return Component.translatable("uei." + field.name().toLowerCase(Locale.ROOT) + ".tooltip");
     }
 
+    public static Component nameTooltip(EnchantmentRecipeData recipe) {
+        return Component.literal(String.valueOf(recipe.id()));
+    }
+
+    public static boolean isTextHovered(Font font, Component text, double mouseX, double mouseY,
+                                        int minX, int minY, int maxX) {
+        int width = Math.min(font.width(text), maxX - minX);
+        return mouseX >= minX && mouseX < minX + width && mouseY >= minY && mouseY < minY + font.lineHeight;
+    }
+
     public static void drawInfoTooltip(GuiGraphicsExtractor g, Font font, Config.InfoField field,
                                         int mouseX, int mouseY, int maxWidth) {
         List<Component> lines = infoTooltipLines(field, font, maxWidth);

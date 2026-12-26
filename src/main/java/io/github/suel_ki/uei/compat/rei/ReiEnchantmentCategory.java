@@ -10,6 +10,7 @@ import me.shedaniel.math.Point;
 import me.shedaniel.math.Rectangle;
 import me.shedaniel.rei.api.client.gui.Renderer;
 import me.shedaniel.rei.api.client.gui.widgets.Slot;
+import me.shedaniel.rei.api.client.gui.widgets.Tooltip;
 import me.shedaniel.rei.api.client.gui.widgets.Widget;
 import me.shedaniel.rei.api.client.gui.widgets.Widgets;
 import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
@@ -74,6 +75,10 @@ public class ReiEnchantmentCategory implements DisplayCategory<EnchantmentDispla
             EnchantmentScrollContent.renderScrollingString(graphics, font, recipe.modName(),
                     sx + EnchantmentUIRenderer.MOD_NAME_X + margin, topOff + EnchantmentUIRenderer.MOD_NAME_Y,
                     maxX, topOff + EnchantmentUIRenderer.MOD_NAME_Y + font.lineHeight, -1, false);
+            if (EnchantmentScrollContent.isTextHovered(font, recipe.localizedName(), mouseX, mouseY,
+                    sx + EnchantmentUIRenderer.NAME_X + margin, topOff + EnchantmentUIRenderer.NAME_Y, maxX)) {
+                Tooltip.create(EnchantmentScrollContent.nameTooltip(recipe)).queue();
+            }
         }));
 
         widgets.add(Widgets.createSlot(new Point(sx + EnchantmentUIRenderer.SLOT_X + margin, topOff + EnchantmentUIRenderer.SLOT_Y))

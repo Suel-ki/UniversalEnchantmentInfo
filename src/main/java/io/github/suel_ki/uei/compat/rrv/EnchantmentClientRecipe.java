@@ -167,12 +167,18 @@ public class EnchantmentClientRecipe implements ReliableClientRecipe {
         g.fill(inset, EnchantmentUIRenderer.UPPER_HEIGHT, EnchantmentUIRenderer.PANEL_WIDTH - inset,
                 EnchantmentUIRenderer.UPPER_HEIGHT + 1, 0xFF555555);
         int headerMaxX = EnchantmentClientRecipeType.headerMaxX();
+        int nameX = EnchantmentUIRenderer.NAME_X + inset;
+        int nameY = EnchantmentUIRenderer.NAME_Y + inset;
         EnchantmentScrollContent.renderScrollingString(g, font, recipe.localizedName(),
-                EnchantmentUIRenderer.NAME_X + inset, EnchantmentUIRenderer.NAME_Y + inset, headerMaxX,
-                EnchantmentUIRenderer.NAME_Y + inset + font.lineHeight, -1, true);
+                nameX, nameY, headerMaxX, nameY + font.lineHeight, -1, true);
         EnchantmentScrollContent.renderScrollingString(g, font, recipe.modName(),
                 EnchantmentUIRenderer.MOD_NAME_X + inset, EnchantmentUIRenderer.MOD_NAME_Y + inset,
                 headerMaxX, EnchantmentUIRenderer.MOD_NAME_Y + inset + font.lineHeight, -1, false);
+
+        if (EnchantmentScrollContent.isTextHovered(font, recipe.localizedName(),
+                context.mouseX(), context.mouseY(), nameX, nameY, headerMaxX)) {
+            context.setTooltip(EnchantmentScrollContent.nameTooltip(recipe));
+        }
 
         widget.setPanelOrigin(context.recipePosition().left(), context.recipePosition().top());
     }

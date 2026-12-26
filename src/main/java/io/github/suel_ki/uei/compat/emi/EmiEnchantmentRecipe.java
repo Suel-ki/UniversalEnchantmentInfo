@@ -133,7 +133,8 @@ public class EmiEnchantmentRecipe implements EmiRecipe {
 
         widgets.add(new EmiScrollingTextWidget(recipe.localizedName().copy(),
                 EnchantmentUIRenderer.NAME_X, EnchantmentUIRenderer.NAME_Y,
-                EnchantmentUIRenderer.PANEL_WIDTH - EnchantmentUIRenderer.PADDING, true));
+                EnchantmentUIRenderer.PANEL_WIDTH - EnchantmentUIRenderer.PADDING, true,
+                EnchantmentScrollContent.nameTooltip(recipe)));
         widgets.add(new EmiScrollingTextWidget(recipe.modName().copy(),
                 EnchantmentUIRenderer.MOD_NAME_X, EnchantmentUIRenderer.MOD_NAME_Y,
                 EnchantmentUIRenderer.PANEL_WIDTH - EnchantmentUIRenderer.PADDING));

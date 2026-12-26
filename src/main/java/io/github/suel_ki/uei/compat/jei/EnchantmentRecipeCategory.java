@@ -11,6 +11,7 @@ import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
@@ -139,6 +140,17 @@ public class EnchantmentRecipeCategory implements IRecipeCategory<EnchantmentRec
         EnchantmentScrollContent.renderScrollingString(g, font, recipe.modName(),
                 EnchantmentUIRenderer.MOD_NAME_X, EnchantmentUIRenderer.MOD_NAME_Y,
                 maxX, EnchantmentUIRenderer.MOD_NAME_Y + font.lineHeight, -1, false);
+    }
+
+    @Override
+    public void getTooltip(ITooltipBuilder tooltip, EnchantmentRecipeData recipe, IRecipeSlotsView recipeSlotsView,
+                           double mouseX, double mouseY) {
+        Font font = Minecraft.getInstance().font;
+        int maxX = EnchantmentUIRenderer.PANEL_WIDTH - EnchantmentUIRenderer.PADDING;
+        if (EnchantmentScrollContent.isTextHovered(font, recipe.localizedName(), mouseX, mouseY,
+                EnchantmentUIRenderer.NAME_X, EnchantmentUIRenderer.NAME_Y, maxX)) {
+            tooltip.add(EnchantmentScrollContent.nameTooltip(recipe));
+        }
     }
 
     @Override
