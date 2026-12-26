@@ -4,9 +4,11 @@ package io.github.suel_ki.uei.compat.rrv;
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+//? if >=26.4 {
+//import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
+//?}
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
-import io.github.suel_ki.uei.Uei;
 import io.github.suel_ki.uei.client.render.EnchantmentUIRenderer;
 import io.github.suel_ki.uei.client.scroll.EnchantmentScrollContent;
 import io.github.suel_ki.uei.compat.rrv.widget.EnchantmentItemGrid;
@@ -77,10 +79,18 @@ public class EnchantmentClientRecipe implements ReliableClientRecipe {
         return id;
     }
 
+    //? if >=26.4 {
+    /*@Override
+    public void addSlots(SlotPlacementDefinition slotPlacementDefinition) {
+        slotPlacementDefinition.addItemSlot(book, EnchantmentUIRenderer.SLOT_X + EnchantmentItemGrid.CONTENT_INSET,
+                EnchantmentUIRenderer.SLOT_Y + EnchantmentItemGrid.CONTENT_INSET);
+    }
+    *///?} else {
     @Override
     public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
         slotFillContext.bindSlot(0, book);
     }
+    //?}
 
     @Override
     public List<SlotContent> getIngredients() {

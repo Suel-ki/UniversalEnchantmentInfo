@@ -50,6 +50,7 @@ public class EnchantmentClientRecipeType implements ReliableClientRecipeType {
         return Uei.id(Uei.MOD_ID, "textures/gui/rrv_ench.png");
     }
 
+    //? if <26.4 {
     @Override
     public int getSlotCount() {
         return 1;
@@ -60,6 +61,7 @@ public class EnchantmentClientRecipeType implements ReliableClientRecipeType {
         slotDefinition.addItemSlot(0, EnchantmentUIRenderer.SLOT_X + EnchantmentItemGrid.CONTENT_INSET,
                 EnchantmentUIRenderer.SLOT_Y + EnchantmentItemGrid.CONTENT_INSET);
     }
+    //?}
 
     @Override
     public Identifier getId() {

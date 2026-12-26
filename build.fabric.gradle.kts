@@ -7,6 +7,7 @@ plugins {
 
 val requestedViewer: String = (findProperty("recipe_viewer") ?: "all").toString().lowercase()
 fun viewerSelected(viewer: String): Boolean = requestedViewer == "all" || requestedViewer == viewer
+fun rrvVersion(): String = prop("deps.rrv").let { if ("+" in it) it else "$it+${prop("deps.minecraft")}" }
 
 stonecutter {
 	constants["jei"] = hasProp("deps.jei")
@@ -104,8 +105,8 @@ dependencies {
 		}
 	}
 	if (hasProp("deps.rrv")) {
-		modCompileOnly("cc.cassian.rrv:reliable-recipe-viewer-fabric:${prop("deps.rrv")}+${prop("deps.minecraft")}")
-		if (viewerSelected("rrv")) modLocalRuntime("cc.cassian.rrv:reliable-recipe-viewer-fabric:${prop("deps.rrv")}+${prop("deps.minecraft")}")
+		modCompileOnly("cc.cassian.rrv:reliable-recipe-viewer-fabric:${rrvVersion()}")
+		if (viewerSelected("rrv")) modLocalRuntime("cc.cassian.rrv:reliable-recipe-viewer-fabric:${rrvVersion()}")
 	}
 }
 

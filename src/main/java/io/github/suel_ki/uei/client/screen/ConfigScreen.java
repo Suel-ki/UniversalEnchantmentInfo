@@ -92,7 +92,11 @@ public class ConfigScreen extends Screen {
         }
     }
 
-    //? if >=26 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+    *///?} elif >=26 {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
@@ -296,7 +300,16 @@ public class ConfigScreen extends Screen {
                 }
             }
 
-            //? if >=1.21.10 {
+            //? if >=26.4 {
+            /*@Override
+            public void extractContent(GuiGraphicsExtractor graphics, boolean isMouseOver) {
+                int mouseX = graphics.mouseX();
+                int mouseY = graphics.mouseY();
+                int x = this.getX();
+                int y = this.getY();
+                int width = this.getWidth();
+                int height = this.getHeight();
+            *///?} elif >=1.21.10 {
             @Override
             public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean isMouseOver, float partialTick) {
                 int x = this.getX();
@@ -319,7 +332,10 @@ public class ConfigScreen extends Screen {
                 this.resetButton.setY(y);
                 this.resetButton.setX(x + width / 2 + (isColor ? 104 : 92));
 
-                //? if >=26 {
+                //? if >=26.4 {
+                /*this.valueWidget.extractRenderState(graphics);
+                this.resetButton.extractRenderState(graphics);
+                *///?} elif >=26 {
                 this.valueWidget.extractRenderState(graphics, mouseX, mouseY, partialTick);
                 this.resetButton.extractRenderState(graphics, mouseX, mouseY, partialTick);
                 //?} else {
@@ -511,7 +527,11 @@ public class ConfigScreen extends Screen {
             }).bounds(this.width / 2 + 5, buttonY, 150, 20).build());
         }
 
-        //? if >=26 {
+        //? if >=26.4 {
+        /*@Override
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
+            super.extractRenderState(graphics);
+        *///?} elif >=26 {
         @Override
         public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
             super.extractRenderState(graphics, mouseX, mouseY, partialTick);
@@ -649,7 +669,13 @@ public class ConfigScreen extends Screen {
                 return Component.literal(item.toString());
             }
 
-            //? if >=1.21.10 {
+            //? if >=26.4 {
+            /*@Override
+            public void extractContent(GuiGraphicsExtractor graphics, boolean isMouseOver) {
+                int x = this.getX();
+                int y = this.getY();
+                int width = this.getWidth();
+            *///?} elif >=1.21.10 {
             @Override
             public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean isMouseOver, float partialTick) {
                 int x = this.getX();
@@ -672,7 +698,9 @@ public class ConfigScreen extends Screen {
                 if (this.visibilityCheckbox != null) {
                     this.visibilityCheckbox.setX(currentX);
                     this.visibilityCheckbox.setY(y + (itemHeight - 20) / 2);
-                    //? if >=26 {
+                    //? if >=26.4 {
+                    //this.visibilityCheckbox.extractRenderState(graphics);
+                    //?} elif >=26 {
                     this.visibilityCheckbox.extractRenderState(graphics, mouseX, mouseY, partialTick);
                     //?} else {
                     //this.visibilityCheckbox.render(graphics, mouseX, mouseY, partialTick);
@@ -698,7 +726,11 @@ public class ConfigScreen extends Screen {
                     this.removeBtn.setY(controlsY);
                 }
 
-                //? if >=26 {
+                //? if >=26.4 {
+                /*this.upBtn.extractRenderState(graphics);
+                this.downBtn.extractRenderState(graphics);
+                if (this.removeBtn != null) this.removeBtn.extractRenderState(graphics);
+                *///?} elif >=26 {
                 this.upBtn.extractRenderState(graphics, mouseX, mouseY, partialTick);
                 this.downBtn.extractRenderState(graphics, mouseX, mouseY, partialTick);
                 if (this.removeBtn != null) this.removeBtn.extractRenderState(graphics, mouseX, mouseY, partialTick);

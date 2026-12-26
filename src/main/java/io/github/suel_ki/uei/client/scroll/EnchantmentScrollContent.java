@@ -4,6 +4,7 @@ import io.github.suel_ki.uei.client.render.EnchantmentUIRenderer;
 import io.github.suel_ki.uei.client.render.ScissorHelper;
 import io.github.suel_ki.uei.config.Config;
 import io.github.suel_ki.uei.ench.EnchantmentRecipeData;
+import net.minecraft.util.Mth;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -70,11 +71,7 @@ public final class EnchantmentScrollContent {
         double time = (double) Util.getMillis() / 1000.0D;
         double cycle = Math.max((double) overflow * 0.15D / Config.get().textScrollSpeedMultiplier, 4.0D);
         double rawSin = Math.sin(time * Math.PI * 2 / cycle);
-        //? if <1.21 {
-        //double clampedSin = Math.max(-1.0, Math.min(1.0, rawSin * 1.6));
-        //?} else {
-        double clampedSin = Math.clamp(rawSin * 1.6, -1.0, 1.0);
-        //?}
+        double clampedSin = Mth.clamp(rawSin * 1.6, -1.0, 1.0);
         double f = (clampedSin + 1.0) / 2.0;
         return (float) (f * overflow);
     }

@@ -18,6 +18,9 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+//? if >=26.4 {
+//import net.minecraft.client.gui.narration.NarrationTrigger;
+//?}
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.util.FormattedCharSequence;
@@ -95,13 +98,20 @@ public class RrvEnchantmentScrollWidget implements GuiEventListener, Renderable,
         return false;
     }
 
-    //? if <26 {
+    //? if >=26.4 {
     /*@Override
-    public void render(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTicks) {
-    *///?} else {
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        renderWidget(g, g.mouseX(), g.mouseY());
+    }
+
+    private void renderWidget(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    *///?} elif >=26 {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTicks) {
-    //?}
+    //?} else {
+    /*@Override
+    public void render(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTicks) {
+    *///?}
         this.lastMouseX = mouseX;
         this.lastMouseY = mouseY;
 
@@ -220,10 +230,17 @@ public class RrvEnchantmentScrollWidget implements GuiEventListener, Renderable,
         return focused;
     }
 
+    //? if >=26.4 {
+    /*@Override
+    public NarrationPriority narrationPriority(NarrationTrigger trigger) {
+        return NarrationPriority.NONE;
+    }
+    *///?} else {
     @Override
     public NarrationPriority narrationPriority() {
         return NarrationPriority.NONE;
     }
+    //?}
 
     @Override
     public void updateNarration(NarrationElementOutput narrationElementOutput) {

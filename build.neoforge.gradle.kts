@@ -7,6 +7,7 @@ plugins {
 
 val requestedViewer: String = (findProperty("recipe_viewer") ?: "all").toString().lowercase()
 fun viewerSelected(viewer: String): Boolean = requestedViewer == "all" || requestedViewer == viewer
+fun rrvVersion(): String = prop("deps.rrv").let { if ("+" in it) it else "$it+${prop("deps.minecraft")}" }
 
 stonecutter {
 	constants["jei"] = hasProp("deps.jei")
@@ -88,8 +89,8 @@ dependencies {
 		}
 	}
 	if (hasProp("deps.rrv")) {
-		compileOnly("cc.cassian.rrv:reliable-recipe-viewer-neoforge:${prop("deps.rrv")}+${prop("deps.minecraft")}")
-		if (viewerSelected("rrv")) runtimeOnly("cc.cassian.rrv:reliable-recipe-viewer-neoforge:${prop("deps.rrv")}+${prop("deps.minecraft")}")
+		compileOnly("cc.cassian.rrv:reliable-recipe-viewer-neoforge:${rrvVersion()}")
+		if (viewerSelected("rrv")) runtimeOnly("cc.cassian.rrv:reliable-recipe-viewer-neoforge:${rrvVersion()}")
 	}
 	if (hasProp("deps.apothic")) {
 		compileOnly("maven.modrinth:apothic-enchanting:${prop("deps.apothic")}")
