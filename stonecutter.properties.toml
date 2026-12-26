@@ -2,7 +2,7 @@
 id = "uei"
 name = "Universal Enchantment Info"
 group = "io.github.suel_ki"
-version = "1.6.0"
+version = "1.7.0"
 channel_tag = ""
 description = "A JEI/REI/EMI/RRV plugin that displays detailed enchantment information"
 authors = ["Suel_ki"]
