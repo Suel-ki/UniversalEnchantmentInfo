@@ -177,7 +177,8 @@ public class EnchantmentClientRecipe implements ReliableClientRecipe {
 
         if (EnchantmentScrollContent.isTextHovered(font, recipe.localizedName(),
                 context.mouseX(), context.mouseY(), nameX, nameY, headerMaxX)) {
-            context.setTooltip(EnchantmentScrollContent.nameTooltip(recipe));
+            g.setTooltipForNextFrame(font, EnchantmentScrollContent.nameTooltip(recipe),
+                    context.absoluteMouseX(), context.absoluteMouseY());
         }
 
         widget.setPanelOrigin(context.recipePosition().left(), context.recipePosition().top());
