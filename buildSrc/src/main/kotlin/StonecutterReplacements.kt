@@ -18,5 +18,6 @@ internal fun StonecutterBuildExtension.configureReplacements(ctx: Context) {
 		replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.gui.GuiPipeline")
 		replace("RenderPipelines.GUI_TEXTURED", "GuiPipeline.TEXTURED")
 		replace("Mth.clamp", "Math.clamp")
+		replace("runtime.getRecipesGui()", "runtime.getGuiRuntime().getRecipesGui()")
 	}
 }
