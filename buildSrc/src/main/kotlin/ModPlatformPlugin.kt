@@ -64,6 +64,12 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 			)
 		}
 
+		// fletching-table adds these to every project even though this mod uses none of its dependencies.
+		// An unreachable KikuGie repository breaks resolution of every other dependency in the build.
+		listOf("KikuGie Releases", "KikuGie Snapshots", "KikuGie Third-Party").forEach {
+			repositories.findByName(it)?.let(repositories::remove)
+		}
+
 		val (version, loader) = name.split('-', limit = 2)
 		project.sc.properties.tags(version, loader)
 
