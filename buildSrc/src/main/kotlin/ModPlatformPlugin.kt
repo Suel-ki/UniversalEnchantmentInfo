@@ -101,7 +101,6 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 		configureIdea()
 		configureProcessResources(ctx)
 		configureJava(ctx)
-		configureStonecutterSources()
 		registerBuildAndCollectTask(ctx)
 
 		configureModPublishing(ctx)
@@ -109,19 +108,6 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 		if (envTrue("PUB_MAVEN_ENABLE")) {
 			apply(plugin = "com.vanniktech.maven.publish")
 			configureMavenPublishing(ctx)
-		}
-	}
-
-	private fun Project.configureStonecutterSources() {
-		val activeNode = rootProject.file(".sc_active_version").takeIf { it.exists() }?.readText()?.trim()
-		if (name == activeNode) return
-		the<JavaPluginExtension>().sourceSets.named("main") {
-			java.setSrcDirs(listOf(layout.buildDirectory.dir("generated/stonecutter/main/java")))
-		}
-		tasks.named("compileJava") { dependsOn(tasks.named("stonecutterGenerate")) }
-		tasks.matching { it.name == "kspKotlin" || it.name == "compileKotlin" }.configureEach { dependsOn(tasks.named("stonecutterGenerate")) }
-		tasks.matching { it.name == "sourcesJar" || it.name == "remapSourcesJar" }.configureEach {
-			dependsOn(tasks.named("stonecutterGenerate"))
 		}
 	}
 
