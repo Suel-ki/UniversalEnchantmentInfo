@@ -67,12 +67,13 @@ public class ReiEnchantmentCategory implements DisplayCategory<EnchantmentDispla
             graphics.fill(sx + margin, topOff + EnchantmentUIRenderer.UPPER_HEIGHT,
                     sx + bounds.width - margin,
                     topOff + EnchantmentUIRenderer.UPPER_HEIGHT + 1, 0xFF555555);
-            graphics.text(font, recipe.localizedName(),
-                    sx + EnchantmentUIRenderer.NAME_X + margin, topOff + EnchantmentUIRenderer.NAME_Y, -1);
-            int modNameMaxX = sx + margin + EnchantmentUIRenderer.PANEL_WIDTH - EnchantmentUIRenderer.PADDING;
+            int maxX = sx + margin + EnchantmentUIRenderer.PANEL_WIDTH - EnchantmentUIRenderer.PADDING;
+            EnchantmentScrollContent.renderScrollingString(graphics, font, recipe.localizedName(),
+                    sx + EnchantmentUIRenderer.NAME_X + margin, topOff + EnchantmentUIRenderer.NAME_Y,
+                    maxX, topOff + EnchantmentUIRenderer.NAME_Y + font.lineHeight, -1, true);
             EnchantmentScrollContent.renderScrollingString(graphics, font, recipe.modName(),
                     sx + EnchantmentUIRenderer.MOD_NAME_X + margin, topOff + EnchantmentUIRenderer.MOD_NAME_Y,
-                    modNameMaxX, topOff + EnchantmentUIRenderer.MOD_NAME_Y + font.lineHeight, -1, false);
+                    maxX, topOff + EnchantmentUIRenderer.MOD_NAME_Y + font.lineHeight, -1, false);
         }));
 
         widgets.add(Widgets.createSlot(new Point(sx + EnchantmentUIRenderer.SLOT_X + margin, topOff + EnchantmentUIRenderer.SLOT_Y))

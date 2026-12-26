@@ -11,10 +11,16 @@ import net.minecraft.network.chat.Component;
 public class EmiScrollingTextWidget extends Widget {
     private final Component text;
     private final Bounds bounds;
+    private final boolean shadow;
 
     public EmiScrollingTextWidget(Component text, int x, int y, int maxX) {
+        this(text, x, y, maxX, false);
+    }
+
+    public EmiScrollingTextWidget(Component text, int x, int y, int maxX, boolean shadow) {
         this.text = text;
         this.bounds = new Bounds(x, y, maxX - x, Minecraft.getInstance().font.lineHeight);
+        this.shadow = shadow;
     }
 
     @Override
@@ -36,7 +42,7 @@ public class EmiScrollingTextWidget extends Widget {
 
     private void render(GuiGraphicsExtractor g) {
         EnchantmentScrollContent.renderScrollingString(g, Minecraft.getInstance().font, text,
-                bounds.x(), bounds.y(), bounds.x() + bounds.width(), bounds.y() + bounds.height(), -1, false);
+                bounds.x(), bounds.y(), bounds.x() + bounds.width(), bounds.y() + bounds.height(), -1, shadow);
     }
 }
 //?}

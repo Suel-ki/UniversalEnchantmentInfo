@@ -132,12 +132,13 @@ public class EnchantmentRecipeCategory implements IRecipeCategory<EnchantmentRec
         Font font = Minecraft.getInstance().font;
         g.fill(0, EnchantmentUIRenderer.UPPER_HEIGHT, EnchantmentUIRenderer.PANEL_WIDTH,
                 EnchantmentUIRenderer.UPPER_HEIGHT + 1, 0xFF555555);
-        g.text(font, recipe.localizedName(),
-                EnchantmentUIRenderer.NAME_X, EnchantmentUIRenderer.NAME_Y, -1);
-        int modNameMaxX = EnchantmentUIRenderer.PANEL_WIDTH - EnchantmentUIRenderer.PADDING;
+        int maxX = EnchantmentUIRenderer.PANEL_WIDTH - EnchantmentUIRenderer.PADDING;
+        EnchantmentScrollContent.renderScrollingString(g, font, recipe.localizedName(),
+                EnchantmentUIRenderer.NAME_X, EnchantmentUIRenderer.NAME_Y,
+                maxX, EnchantmentUIRenderer.NAME_Y + font.lineHeight, -1, true);
         EnchantmentScrollContent.renderScrollingString(g, font, recipe.modName(),
                 EnchantmentUIRenderer.MOD_NAME_X, EnchantmentUIRenderer.MOD_NAME_Y,
-                modNameMaxX, EnchantmentUIRenderer.MOD_NAME_Y + font.lineHeight, -1, false);
+                maxX, EnchantmentUIRenderer.MOD_NAME_Y + font.lineHeight, -1, false);
     }
 
     @Override
