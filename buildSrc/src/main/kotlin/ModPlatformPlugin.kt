@@ -167,13 +167,9 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 	private fun Project.configureProcessResources(ctx: Context) {
 		val javaVersionValue = "JAVA_${ctx.javaVersion.majorVersion}"
 		val excluded = ctx.loader.excludedResources
-			val awSuffix = if (ctx.stonecutter.eval(ctx.currentMcVersion, ">=26")) "official" else "named"
-			val disabledAccessWideners = listOf("named", "official")
-				.filter { it != awSuffix || ctx.loader.id != "fabric" }
-				.map { "${ctx.modId}.$it.accesswidener" }
-
 			val disabledMixins = listOf(
 				"${ctx.modId}.mixins.json",
+				"${ctx.modId}.accessor.mixins.json",
 				"${ctx.modId}.emi.mixins.json",
 				"${ctx.modId}.rei.mixins.json",
 				"${ctx.modId}.rrv.mixins.json"
@@ -185,7 +181,6 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 			}
 			exclude(excluded)
 			exclude(disabledMixins)
-			exclude(disabledAccessWideners)
 
 			val guiAssets = "assets/${ctx.modId}/textures/gui"
 			if (ctx.stonecutter.eval(ctx.currentMcVersion, "<=1.20.1")) {
