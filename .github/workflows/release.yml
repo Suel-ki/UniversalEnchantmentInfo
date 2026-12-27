@@ -142,7 +142,7 @@ jobs:
           PUB_CURSEFORGE_PROJECT_ID: ${{ vars.PUB_CURSEFORGE_PROJECT_ID }}
           PUB_MODRINTH_TOKEN: ${{ secrets.MODRINTH_API_KEY }}
           PUB_CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_API_KEY }}
-        run: ./gradlew publishMods --no-daemon --stacktrace --console=plain
+        run: ./gradlew publishMods --continue --no-daemon --stacktrace --console=plain
 
       - name: Commit the changelog
         run: |

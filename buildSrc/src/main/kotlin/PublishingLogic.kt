@@ -112,6 +112,7 @@ private fun ModPublishExtension.modrinth(
 
 	this.accessToken = accessToken
 	minecraftVersions.addAll(listOf(ctx.currentMcVersion) + additionalVersions)
+	additionalFiles.setFrom(emptyList<Any>())
 
 	if (!staging) {
 		val platform = this
@@ -135,6 +136,9 @@ private fun ModPublishExtension.curseforge(
 
 	this.accessToken = accessToken
 	minecraftVersions.addAll(listOf(ctx.currentMcVersion) + additionalVersions)
+
+	// CurseForge rejects the sources-jar follow-up upload with an invalid parentFileID.
+	additionalFiles.setFrom(emptyList<Any>())
 
 	val platform = this
 	project.afterEvaluate {
